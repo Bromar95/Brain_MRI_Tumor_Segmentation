@@ -1,0 +1,7 @@
+MRI Scans/
+outputs/preprocessed_256.npz
+outputs/*.pt
+!outputs/unet_final_fp16.pt
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
