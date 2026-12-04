@@ -1,0 +1,9 @@
+# Web app only (used by the hosting server). Install with: pip install -r requirements-app.txt
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.14.1+cpu
+numpy==2.4.6
+scipy==1.15.3
+scikit-image==0.25.0
+pillow==11.3.0
+flask==3.1.0
+gunicorn==23.0.0

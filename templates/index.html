@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brain MRI Tumor Segmentation | Bimar Health AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">✚</span>
+      <span class="brand-name">Bimar <span class="accent">Health AI</span></span>
+    </div>
+    <span class="app-name">Brain MRI Tumor Segmentation</span>
+  </header>
+
+  <div class="notice">For learning and research only. This is not a medical device and must not be used to make decisions about anyone's health.</div>
+
+  <main class="layout">
+    <section class="card" aria-label="Choose a brain MRI slice">
+      <h2>1. Choose a brain MRI slice</h2>
+      <p class="hint">Made for single axial slices that combine pre-contrast, FLAIR and post-contrast MRI as the red, green and blue channels (the format of the training data). Other images give meaningless results.</p>
+
+      <label id="dropzone" class="dropzone" for="file-input">
+        <input type="file" id="file-input" accept=".tif,.tiff,.png,.jpg,.jpeg,.bmp" hidden>
+        <span class="drop-icon">⬆</span>
+        <span>Drop an image here or <b>click to upload</b></span>
+      </label>
+
+      <p class="or">or try a test patient's slice</p>
+      <div class="samples">
+        <button class="sample" data-sample="large" type="button">
+          <img src="{{ url_for('static', filename='samples/large_tumor.png') }}" alt="Example slice with a large tumor">
+          <span>Large tumor</span>
+        </button>
+        <button class="sample" data-sample="small" type="button">
+          <img src="{{ url_for('static', filename='samples/small_tumor.png') }}" alt="Example slice with a small tumor">
+          <span>Small tumor</span>
+        </button>
+        <button class="sample" data-sample="none" type="button">
+          <img src="{{ url_for('static', filename='samples/no_tumor.png') }}" alt="Example slice with no tumor">
+          <span>No tumor</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Result">
+      <h2>2. Result</h2>
+      <div id="empty" class="empty">Choose a slice to see the tumor region the model outlines.</div>
+      <div id="loading" class="loading" hidden>Analyzing the slice...</div>
+      <div id="error" class="error" hidden></div>
+
+      <div id="result" hidden>
+        <div id="verdict" class="verdict">
+          <div id="verdict-label" class="verdict-label"></div>
+          <div id="verdict-sub" class="verdict-conf"></div>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><span class="stat-value" id="stat-area"></span><span class="stat-label">tumor pixels</span></div>
+          <div class="stat"><span class="stat-value" id="stat-brain"></span><span class="stat-label">of the brain on this slice</span></div>
+          <div class="stat" id="stat-dice-box" hidden><span class="stat-value" id="stat-dice"></span><span class="stat-label">Dice vs radiologist</span></div>
+        </div>
+
+        <div class="images">
+          <figure><img id="img-slice" alt="FLAIR channel of the slice"><figcaption>FLAIR channel</figcaption></figure>
+          <figure><img id="img-overlay" alt="Predicted tumor outline"><figcaption id="overlay-caption">Model's tumor outline (red)</figcaption></figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    U-Net trained on 2,502 slices from 78 patients. On 16 patients never used in training: mean Dice 0.757 (median 0.844) when whole scans are processed, and 0.730 for this one-slice-at-a-time app.
+    Data: <a href="https://www.kaggle.com/datasets/mateuszbuda/lgg-mri-segmentation" target="_blank" rel="noopener">Brain MRI segmentation (LGG)</a>, from The Cancer Imaging Archive and The Cancer Genome Atlas, masks by a Duke University radiologist (Buda et al., 2019).
+  </footer>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
